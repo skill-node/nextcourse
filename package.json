@@ -1,0 +1,76 @@
+{
+  "name": "nextcourse",
+  "version": "5.0.0",
+  "description": "Design a short talk through conversation and build a portable HTML slide deck.",
+  "homepage": "https://course.skillnode.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skill-node/nextcourse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/skill-node/nextcourse/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "nextcourse.js",
+  "bin": {
+    "nextcourse": "nextcourse.js"
+  },
+  "files": [
+    "nextcourse.js",
+    "paths.js",
+    "build.js",
+    "check.js",
+    "export.js",
+    "pdf.js",
+    "lint-slides.js",
+    "animate-slides.js",
+    "course-model.js",
+    "shot.js",
+    "theme-gallery.js",
+    "templates/",
+    "shared_styles/",
+    "docs/",
+    "lib/dist/",
+    "lib/plugin/notes/",
+    "lib/fonts/",
+    "lib/LICENSE",
+    "DESIGN-SYSTEM.md",
+    "AGENT.md",
+    "CLI_MANUAL.md",
+    "CLI_MANUAL.en.md",
+    "THIRD-PARTY-NOTICES.md",
+    ".claude/skills/",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "list": "node nextcourse.js list",
+    "check": "node nextcourse.js check",
+    "lint": "node nextcourse.js lint",
+    "animate": "node nextcourse.js animate",
+    "build": "node nextcourse.js build",
+    "render": "node nextcourse.js render",
+    "export": "node nextcourse.js export",
+    "pdf": "node nextcourse.js pdf",
+    "notes": "node nextcourse.js notes",
+    "shot": "node nextcourse.js shot",
+    "themes": "node nextcourse.js themes"
+  },
+  "keywords": [
+    "nextcourse",
+    "course-design",
+    "instructional-design",
+    "learning-outcomes",
+    "pdf-export",
+    "reveal.js",
+    "slides",
+    "presentation",
+    "education",
+    "training",
+    "agent"
+  ],
+  "author": "Kurtlee (https://nextskill.cc)",
+  "license": "MIT"
+}

@@ -1,0 +1,3 @@
+# NextCourse 5.0
+
+Open-source short-talk workflow (S, 30–90 minutes). The three skills live in `.claude/skills/`. Start with `nextcourse doctor`, design learning outcomes and outline, review slide plan, create HTML, then check, render, inspect overflow and export. The workspace is the caller's cwd or NEXTCOURSE_HOME. User-generated courses belong in `courses/` and must stay out of the repository. Edit original slide sources, not generated decks. Use `nextcourse docs design-system`, [CLI manual](CLI_MANUAL.md) and [third-party licenses](THIRD-PARTY-NOTICES.md). Enterprise projects and complete delivery packs are handled by the commercial NextCourse team.

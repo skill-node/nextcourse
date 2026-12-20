@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{COURSE_TITLE}}</title>
+
+    <!-- ===================================================================
+         样式层级契约（顺序即优先级，越靠后权力越大，改动前先读 DESIGN-SYSTEM.md「样式层级」）
+
+           1. reveal.css        第三方运行时基线
+           2. base_layout.css   画布与响应式变量
+           3. themes/*.css      通用主题：所有配色共享的排版与结构
+           4. tokens.css        设计令牌
+           5. components.css    组件库
+           6. color-schemes/*   ← 配色特化：颜色 + 字重/字距/斜体等排版特化
+           7. font-sets/*       ← 字体族最终裁定（与配色正交，course.meta.md 的 fontset: 可换）
+           8. animations.css    纯工具类，不参与配色博弈
+
+         为什么配色排最后：它是「这一门课长什么样」的最终决定者，语义上比通用主题更具体。
+         早期它排在 themes 之前，导致同特异性 + !important 时一律输给 standard.css——
+         各配色为 h1/h2 写的 font-weight、以及 --font-body，全部静默失效。
+         CSS 自定义属性在「使用时」解析，把 :root 令牌块挪后不影响任何 var(--*) 消费方。
+         =================================================================== -->
+
+    <!-- ===== 1. Reveal.js 核心 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/lib/dist/reveal.css">
+
+    <!-- ===== 2. 基础布局 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/base_layout.css">
+
+    <!-- ===== 3. 主题样式（由 {{TEMPLATE}} 指定，当前仅 standard） ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/themes/{{TEMPLATE}}.css">
+
+    <!-- ===== 4-5. V2 设计系统 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/tokens.css">
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/components.css">
+
+    <!-- ===== 6. 配色方案（由 {{COLOR_SCHEME}} 指定）— 特化层，压在最上 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/color-schemes/{{COLOR_SCHEME}}.css">
+
+    <!-- ===== 7. 字体集（由 {{FONT_SET}} 指定）— 字体族的最终裁定者 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/font-sets/{{FONT_SET}}.css">
+
+    <!-- ===== 图标字体（本地化） ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/lib/fonts/fontawesome/css/all.min.css">
+
+    <!-- ===== 8. 动画工具库 ===== -->
+    <link rel="stylesheet" href="{{ASSET_BASE}}/shared_styles/animations.css">
+</head>
+
+<body>
+
+    <!-- ===== Reveal.js 容器 ===== -->
+    <div class="reveal">
+        <div class="slides">
+            {{SLIDES_CONTENT}}
+        </div>
+    </div>
+
+    <!-- ===== 底部页码 ===== -->
+    <div class="footer-nav">
+        <span class="slide-num" id="slide-num">01</span>
+    </div>
+
+    <!-- ===== Reveal.js 核心脚本 ===== -->
+    <script src="{{ASSET_BASE}}/lib/dist/reveal.js"></script>
+    <script src="{{ASSET_BASE}}/lib/plugin/notes/notes.js"></script>
+    <script>
+        // 初始化 Reveal.js（按 S 打开演讲者视图，显示 aside.notes 备注）
+        let deck = new Reveal({
+            center: false,
+            hash: true,
+            progress: false,
+            controls: false,
+            overview: true,
+            transition: 'fade',
+            width: '100%',
+            height: '100%',
+            margin: 0,
+            plugins: [RevealNotes]
+        });
+        deck.initialize();
+
+        // 更新 slide 页码
+        function updateSlideInfo() {
+            const current = deck.getIndices().h + 1;
+            document.getElementById('slide-num').textContent = current.toString().padStart(2, '0');
+        }
+
+        deck.on('slidechanged', updateSlideInfo);
+        deck.on('ready', updateSlideInfo);
+
+        // 溢出自检模式：deck.html?check=overflow
+        // 遍历所有页，报告内容超出画布的页码；结果写入页尾的 pre#overflow-report 节点，
+        // 供 nextcourse shot 用 headless Chrome --dump-dom 读取，也可人工在浏览器打开查看。
+        if (new URLSearchParams(location.search).has('check')) {
+            deck.on('ready', () => {
+                const limit = document.querySelector('.reveal .slides').clientHeight;
+                const sections = document.querySelectorAll('.reveal .slides > section');
+                const overflows = [];
+                sections.forEach((sec, i) => {
+                    deck.slide(i);
+                    if (sec.scrollHeight > limit + 2) {
+                        overflows.push(`slide-${String(i + 1).padStart(2, '0')}: ${sec.scrollHeight}px > ${limit}px`);
+                    }
+                });
+                deck.slide(0);
+                const pre = document.createElement('pre');
+                pre.id = 'overflow-report';
+                pre.textContent = overflows.length
+                    ? `OVERFLOW ${overflows.length}\n` + overflows.join('\n')
+                    : 'OVERFLOW 0\nall slides fit';
+                document.body.appendChild(pre);
+            });
+        }
+    </script>
+</body>
+
+</html>
